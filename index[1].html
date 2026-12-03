@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Food Delivery Database Project</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:"class"}</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>body{font-family:"Poppins",sans-serif}</style>
+</head>
+<body class="bg-stone-50 text-stone-800 dark:bg-stone-900 dark:text-stone-100">
+<header id="site-header"></header>
+<main class="max-w-6xl mx-auto px-4 py-10">
+ <section class="text-center py-10">
+  <h1 class="text-4xl md:text-5xl font-bold text-teal-600">Food Delivery Orders: Database &amp; Analysis</h1>
+  <p class="mt-4 text-lg text-stone-600 dark:text-stone-300">An integrated project for DBMS (SC2110), EDADV and FSD I</p>
+  <div class="mt-6 flex justify-center gap-3 flex-wrap">
+   <a href="database.html" class="bg-teal-600 text-white px-5 py-3 rounded-lg">View Database</a>
+   <a href="analysis.html" class="border border-amber-500 text-amber-600 px-5 py-3 rounded-lg">View Analysis</a>
+  </div>
+ </section>
+ <section class="grid md:grid-cols-2 gap-6">
+  <article class="bg-white dark:bg-stone-800 rounded-xl shadow p-6">
+   <h2 class="text-2xl font-semibold mb-3">Problem statement</h2>
+   <p>An online food delivery platform records thousands of orders across many restaurants. Without a proper structure, the same restaurant, food item and category names are repeated in every row, which wastes space and invites inconsistencies. This project designs a normalised MySQL database for 2000 delivery orders and analyses them to find which restaurants and categories earn the most, how fast deliveries are, and how customers rate the service.</p>
+  </article>
+  <article class="bg-white dark:bg-stone-800 rounded-xl shadow p-6">
+   <h2 class="text-2xl font-semibold mb-3">Project at a glance</h2>
+   <ul class="list-disc pl-5 space-y-1">
+    <li>2000 orders, 10 original columns</li>
+    <li>10 restaurants, 18 food items, 5 categories</li>
+    <li>Normalised into 4 tables (3NF / BCNF)</li>
+    <li>Orders placed between January and October 2026</li>
+   </ul>
+  </article>
+ </section>
+ <section class="mt-8 bg-white dark:bg-stone-800 rounded-xl shadow p-6">
+  <h2 class="text-2xl font-semibold mb-3">Team members</h2>
+  <ul class="grid sm:grid-cols-2 md:grid-cols-4 gap-3">
+   <li class="border rounded-lg p-3 dark:border-stone-600"><strong>Member 1</strong><br>Roll No. XXXX</li>
+   <li class="border rounded-lg p-3 dark:border-stone-600"><strong>Member 2</strong><br>Roll No. XXXX</li>
+   <li class="border rounded-lg p-3 dark:border-stone-600"><strong>Member 3</strong><br>Roll No. XXXX</li>
+   <li class="border rounded-lg p-3 dark:border-stone-600"><strong>Member 4</strong><br>Roll No. XXXX</li>
+  </ul>
+ </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="script.js"></script>
+</body></html>

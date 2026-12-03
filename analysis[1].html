@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analysis | Food Delivery Database Project</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:"class"}</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>body{font-family:"Poppins",sans-serif}</style>
+</head>
+<body class="bg-stone-50 text-stone-800 dark:bg-stone-900 dark:text-stone-100">
+<header id="site-header"></header>
+<main class="max-w-6xl mx-auto px-4 py-10 space-y-10">
+ <h1 class="text-3xl font-bold text-teal-600">Exploratory Data Analysis</h1>
+ <section class="bg-white dark:bg-stone-800 rounded-xl shadow p-6" aria-labelledby="ds">
+  <h2 id="ds" class="text-2xl font-semibold mb-3">Dataset description</h2>
+  <ul class="list-disc pl-5 space-y-1">
+   <li><strong>File:</strong> food_delivery_2000_records.csv (source: add your dataset source or link here)</li>
+   <li><strong>Size:</strong> 2000 rows × 10 columns</li>
+   <li><strong>Columns:</strong> Order_ID, Order_Date, Restaurant, Food_Item, Category, Quantity, Price, Total_Amount, Delivery_Time_Min, Rating</li>
+   <li><strong>Quality:</strong> no missing values and no duplicate rows. 174 orders were flagged as outliers in Total_Amount by the IQR rule (genuine large orders, kept).</li>
+   <li><strong>Averages:</strong> order value ₹252.28, delivery time 33.4 minutes, rating 3.96</li>
+  </ul>
+ </section>
+ <section class="grid md:grid-cols-2 gap-6" aria-label="Charts">
+  <figure class="bg-white dark:bg-stone-800 rounded-xl shadow p-5">
+   <canvas id="c1" role="img" aria-label="Bar chart of orders per category"></canvas>
+   <figcaption class="mt-3 text-sm"><strong>Insight:</strong> Main Course is the most ordered category (611 orders) and Dessert the least (192). Main Course and Fast Food together make up over half of all orders.</figcaption>
+  </figure>
+  <figure class="bg-white dark:bg-stone-800 rounded-xl shadow p-5">
+   <canvas id="c2" role="img" aria-label="Bar chart of revenue per restaurant"></canvas>
+   <figcaption class="mt-3 text-sm"><strong>Insight:</strong> Urban Tandoor earns the most (₹59,910) and Royal Biryani the least (₹45,365). Revenue is spread fairly evenly, with no restaurant dominating.</figcaption>
+  </figure>
+  <figure class="bg-white dark:bg-stone-800 rounded-xl shadow p-5">
+   <canvas id="c3" role="img" aria-label="Bar chart of rating distribution"></canvas>
+   <figcaption class="mt-3 text-sm"><strong>Insight:</strong> Customers are mostly satisfied: 1455 of 2000 orders (73%) are rated 4 or 5, and only 83 orders got the lowest rating.</figcaption>
+  </figure>
+  <figure class="bg-white dark:bg-stone-800 rounded-xl shadow p-5">
+   <canvas id="c4" role="img" aria-label="Doughnut chart of slow versus normal deliveries"></canvas>
+   <figcaption class="mt-3 text-sm"><strong>Insight:</strong> 462 orders (23%) took more than 40 minutes. Their average rating (3.91) is only slightly lower than normal deliveries (3.97), so delay hurts ratings less than expected.</figcaption>
+  </figure>
+  <figure class="bg-white dark:bg-stone-800 rounded-xl shadow p-5 md:col-span-2">
+   <canvas id="c5" role="img" aria-label="Bar chart of average rating per category"></canvas>
+   <figcaption class="mt-3 text-sm"><strong>Insight:</strong> Desserts have the best average rating (4.03) and Biryani the lowest (3.88), but all categories are within 0.15 points of each other.</figcaption>
+  </figure>
+ </section>
+ <section class="bg-white dark:bg-stone-800 rounded-xl shadow p-6" aria-labelledby="kf">
+  <h2 id="kf" class="text-2xl font-semibold mb-3">Key findings</h2>
+  <ul class="list-disc pl-5 space-y-1">
+   <li>Main Course brings the most revenue (₹1,88,830), followed by Biryani (₹1,33,925).</li>
+   <li>Pizza Corner has the most orders (227) and the highest average rating (4.12).</li>
+   <li>Biryani has the highest average price (₹216) and Beverages the lowest (₹89).</li>
+   <li>Most deliveries take 27 to 40 minutes; about one in four is slow.</li>
+   <li>Ratings depend only weakly on delivery time and food category.</li>
+  </ul>
+ </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<footer id="site-footer"></footer>
+<script src="script.js"></script>
+<script>
+const orange="#0d9488";
+const defs=[
+ ["c1","bar",["Main Course","Fast Food","Biryani","Beverages","Dessert"],[611,458,427,312,192],"Orders per category"],
+ ["c2","bar",["Urban Tandoor","Pizza Corner","Green Bowl","South Street","Noodle House","Cafe Delight","Healthy Bites","Burger Point","Spice Hub","Royal Biryani"],[59910,53720,53235,51605,50855,49570,47905,46515,45880,45365],"Revenue per restaurant (₹)"],
+ ["c3","bar",["1","2","3","4","5"],[83,155,307,679,776],"Orders by rating"],
+ ["c4","doughnut",["Normal (≤40 min)","Slow (>40 min)"],[1538,462],"Delivery status"],
+ ["c5","bar",["Beverages","Biryani","Dessert","Fast Food","Main Course"],[3.88,3.88,4.03,4.01,3.98],"Average rating per category"]];
+let charts=[];
+function draw(){
+ charts.forEach(c=>c.destroy()); charts=[];
+ Chart.defaults.color=document.documentElement.classList.contains("dark")?"#e7e5e4":"#44403c";
+ defs.forEach(([id,type,labels,data,title])=>{
+  charts.push(new Chart(document.getElementById(id),{type,data:{labels,datasets:[{label:title,data,backgroundColor:type==="doughnut"?["#0d9488","#f59e0b"]:({c2:"#f59e0b",c5:"#f59e0b"}[id]||"#0d9488")}]},
+   options:{plugins:{title:{display:true,text:title},legend:{display:type==="doughnut"}},scales:type==="doughnut"?{}:{y:{beginAtZero:id!=="c5",min:id==="c5"?3:undefined}}}}));
+ });
+}
+window.refreshCharts=draw; draw();
+</script>
+</body></html>
